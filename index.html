@@ -4,401 +4,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#03060D">
 <title>E H L AI</title>
-
 <style>
-:root{
---black:#03060D;
---navy:#081326;
---panel:#0B1A32;
---panel2:#102342;
---blue:#087CFF;
---blue2:#25A5FF;
---white:#F3F7FF;
---muted:#9BAEC8;
---border:#193A62;
-}
 *{box-sizing:border-box}
-body{
-margin:0;
-background:radial-gradient(ellipse at top,#10264a 0%,#071020 45%,#03060D 100%);
-color:var(--white);
-font-family:Arial,Tahoma,sans-serif;
-min-height:100vh;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-header{
-height:70px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 17px;
-background:#030914;
-border-bottom:1px solid var(--border);
-position:sticky;
-top:0;
-z-index:10;
-}
-.logo{
-font-size:25px;
-font-weight:900;
-letter-spacing:3px;
-color:#EAF4FF;
-text-shadow:0 0 15px #087cff;
-}
-.head-btn{
-background:#102342;
-color:#DDEEFF;
-border:1px solid #2463A5;
-padding:10px 13px;
-border-radius:11px;
-}
-main{
-max-width:900px;
-margin:auto;
-padding:20px 15px 40px;
-}
-.hero{
-text-align:center;
-padding:35px 5px 25px;
-}
-.brain{
-width:115px;
-height:115px;
-margin:auto;
-display:grid;
-place-items:center;
-border-radius:50%;
-background:radial-gradient(circle,#143b70,#071326 72%);
-border:2px solid #087CFF;
-box-shadow:0 0 25px #087CFF66,inset 0 0 25px #087CFF33;
-}
-.brain svg{width:78px;height:78px}
-.hero h1{
-font-size:40px;
-letter-spacing:5px;
-margin:17px 0 5px;
-color:#EAF4FF;
-text-shadow:0 0 20px #087cff99;
-}
-.subtitle{
-color:#56AEFF;
-letter-spacing:3px;
-font-size:13px;
-}
-.hero h2{
-font-size:23px;
-margin:28px 0 10px;
-}
-.hero p{
-color:var(--muted);
-line-height:1.9;
-}
-.tools{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:13px;
-margin:25px 0;
-}
-.tool{
-min-height:130px;
-padding:18px 10px;
-text-align:center;
-color:white;
-background:linear-gradient(145deg,#102342,#081326);
-border:1px solid #204C7C;
-border-radius:17px;
-transition:.2s;
-}
-.tool:hover{
-border-color:#168CFF;
-box-shadow:0 0 20px #087cff44;
-transform:translateY(-2px);
-}
-.ico{
-display:block;
-font-size:32px;
-margin-bottom:10px;
-}
-.tool b{
-display:block;
-color:#E5F2FF;
-font-size:16px;
-margin-bottom:8px;
-}
-.tool small{color:#9BB4D4;font-size:12px}
-.chat{
-border:1px solid #1763A8;
-border-radius:20px;
-background:linear-gradient(145deg,#0C1C35,#050B16);
-overflow:hidden;
-box-shadow:0 0 25px #087cff20;
-}
-.chat-head{
-padding:16px;
-display:flex;
-align-items:center;
-gap:12px;
-border-bottom:1px solid var(--border);
-font-size:18px;
-font-weight:bold;
-}
-.mini-brain{
-width:40px;
-height:40px;
-display:grid;
-place-items:center;
-border-radius:50%;
-background:#102B4D;
-border:1px solid #168CFF;
-}
-#messages{
-min-height:175px;
-max-height:380px;
-overflow-y:auto;
-padding:14px;
-}
-.msg{
-padding:13px 15px;
-margin:10px 0;
-border-radius:14px;
-line-height:1.8;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-max-width:95%;
-}
-.bot{
-background:#102747;
-border:1px solid #205184;
-margin-left:auto;
-}
-.user{
-background:#12365E;
-border:1px solid #168CFF;
-margin-right:auto;
-}
-.chat-input{
-display:flex;
-gap:8px;
-padding:12px;
-background:#050B16;
-border-top:1px solid var(--border);
-}
-.chat-input input{
-flex:1;
-min-width:0;
-background:#0C1C35;
-border:1px solid #244A75;
-border-radius:13px;
-padding:14px;
-color:white;
-outline:none;
-}
-.chat-input input:focus{border-color:#168CFF}
-.send{
-background:linear-gradient(135deg,#168CFF,#0755B9);
-color:white;
-border:0;
-border-radius:12px;
-padding:0 18px;
-font-weight:bold;
-}
-footer{
-text-align:center;
-padding:28px 10px;
-color:#7890B0;
-font-size:12px;
-}
-footer strong{color:#54A9FF}
-@media(max-width:420px){
-.hero h1{font-size:33px}
-.hero h2{font-size:20px}
-.tool b{font-size:14px}
-}
+body{margin:0;background:#050914;color:#eaf2ff;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#080f20;border-bottom:1px solid #142b50}
+.logo{font-size:29px;font-weight:bold;color:#55aaff}
+header p{color:#8199bb;font-size:13px}
+main{max-width:850px;margin:auto;padding:20px}
+.welcome{text-align:center;padding:35px 10px}
+.brain{font-size:65px;color:#399cff}
+.welcome h2{color:#65b4ff}
+.welcome p{color:#91a4c2;line-height:1.8}
+#chat{min-height:300px;padding-bottom:20px}
+.msg{padding:14px 17px;margin:12px 0;border-radius:15px;line-height:1.8;white-space:pre-wrap}
+.user{background:#102b50;margin-right:35px}
+.bot{background:#101a2d;border:1px solid #1c365a;margin-left:35px}
+form{position:sticky;bottom:0;background:#050914;padding:12px 0;display:flex;gap:9px}
+input{flex:1;min-width:0;background:#101b30;border:1px solid #29476e;border-radius:13px;padding:16px;color:white;font-size:16px;outline:none}
+button{background:#167bd4;color:white;border:0;border-radius:12px;padding:0 22px;font-size:16px}
+button:disabled{opacity:.5}
+.note{text-align:center;color:#7185a5;font-size:12px;line-height:1.7}
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="logo">E H L AI</div>
-<button class="head-btn" onclick="newChat()">＋ محادثة جديدة</button>
+<p>YOUR SMART AI ASSISTANT</p>
 </header>
-
 <main>
-
-<section class="hero">
-
-<div class="brain">
-<svg viewBox="0 0 100 100" fill="none"
-stroke="#48A8FF" stroke-width="3"
-stroke-linecap="round" stroke-linejoin="round">
-<path d="M48 15 C35 5 24 17 27 29 C13 34 17 51 27 55 C17 67 27 83 41 80 C43 91 51 91 50 80 V20"/>
-<path d="M52 15 C65 5 76 17 73 29 C87 34 83 51 73 55 C83 67 73 83 59 80 C57 91 49 91 50 80 V20"/>
-<path d="M35 24 L45 34 L45 44 M26 42 L39 48 L39 61 M35 69 L46 63 L46 75"/>
-<path d="M65 24 L55 34 L55 44 M74 42 L61 48 L61 61 M65 69 L54 63 L54 75"/>
-<path d="M45 34 H35 M55 34 H65 M39 48 H31 M61 48 H69"/>
-<circle cx="35" cy="24" r="2" fill="#48A8FF"/>
-<circle cx="65" cy="24" r="2" fill="#48A8FF"/>
-<circle cx="26" cy="42" r="2" fill="#48A8FF"/>
-<circle cx="74" cy="42" r="2" fill="#48A8FF"/>
-<circle cx="35" cy="69" r="2" fill="#48A8FF"/>
-<circle cx="65" cy="69" r="2" fill="#48A8FF"/>
-</svg>
-</div>
-
-<h1>E H L AI</h1>
-<div class="subtitle">YOUR SMART AI ASSISTANT</div>
-<h2>مرحباً بك في عالم الذكاء الاصطناعي</h2>
-<p>كل أفكارك وأسئلتك وإبداعك في مكان واحد.<br>ماذا تريد أن نفعل اليوم؟</p>
-
+<section class="welcome">
+<div class="brain">◉</div>
+<h2>أهلاً بك في E H L AI</h2>
+<p>مساعدك الذكي للأسئلة والأفكار والتعلم والإبداع.<br>اكتب سؤالك وابدأ المحادثة.</p>
 </section>
-
-<section class="tools">
-
-<button class="tool" onclick="selectTool('chat')">
-<span class="ico">💬</span>
-<b>المحادثة الذكية</b>
-<small>اسأل عن أي شيء</small>
-</button>
-
-<button class="tool" onclick="selectTool('image')">
-<span class="ico">🎨</span>
-<b>إنشاء الصور</b>
-<small>حوّل أفكارك إلى صور</small>
-</button>
-
-<button class="tool" onclick="selectTool('video')">
-<span class="ico">🎬</span>
-<b>صناعة الفيديو</b>
-<small>أنشئ فيديو من وصفك</small>
-</button>
-
-<button class="tool" onclick="selectTool('voice')">
-<span class="ico">🎙️</span>
-<b>المساعد الصوتي</b>
-<small>تحدث مع المساعد</small>
-</button>
-
-<button class="tool" onclick="selectTool('files')">
-<span class="ico">📁</span>
-<b>تحليل الملفات</b>
-<small>افهم ملفاتك بسهولة</small>
-</button>
-
-<button class="tool" onclick="selectTool('search')">
-<span class="ico">🌐</span>
-<b>البحث الذكي</b>
-<small>اكتشف معلومات جديدة</small>
-</button>
-
-</section>
-
-<section class="chat">
-<div class="chat-head">
-<span class="mini-brain">🧠</span>
-<span id="chatTitle">تحدث مع E H L AI</span>
-</div>
-
-<div id="messages">
-<div class="msg bot">
-أهلاً بك! أنا مساعد E H L AI.
-كيف يمكنني مساعدتك اليوم؟
-</div>
-</div>
-
-<div class="chat-input">
-<input id="prompt" placeholder="اكتب رسالتك هنا..."
-onkeydown="if(event.key==='Enter')sendMessage()">
-<button class="send" onclick="sendMessage()">إرسال</button>
-</div>
-</section>
-
+<div id="chat"></div>
+<form id="form">
+<input id="question" placeholder="اكتب سؤالك هنا..." autocomplete="off" required>
+<button id="send">إرسال</button>
+</form>
+<p class="note">نسخة تجريبية للواجهة. يلزم ربط خدمة ذكاء اصطناعي لتوليد إجابات حقيقية.</p>
 </main>
-
-<footer>
-E H L AI © 2026
-<br><br>
-Created by <strong>Alhassen Mohamed</strong>
-</footer>
-
 <script>
-let currentTool='chat';
+const form=document.getElementById('form');
+const input=document.getElementById('question');
+const chat=document.getElementById('chat');
+const send=document.getElementById('send');
 
-const titles={
-chat:'تحدث مع E H L AI',
-image:'إنشاء الصور',
-video:'صناعة الفيديو',
-voice:'المساعد الصوتي',
-files:'تحليل الملفات',
-search:'البحث الذكي'
-};
-
-const placeholders={
-chat:'اكتب سؤالك هنا...',
-image:'صف الصورة التي تريد إنشاءها...',
-video:'صف الفيديو الذي تريد صنعه...',
-voice:'اكتب طلبك الصوتي...',
-files:'اختر الملف الذي تريد تحليله...',
-search:'اكتب ما تريد البحث عنه...'
-};
-
-function addMessage(text,type){
-const div=document.createElement('div');
-div.className='msg '+type;
-div.textContent=text;
-const box=document.getElementById('messages');
-box.appendChild(div);
-box.scrollTop=box.scrollHeight;
+function message(text,type){
+ const div=document.createElement('div');
+ div.className='msg '+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ div.scrollIntoView({behavior:'smooth',block:'end'});
 }
 
-function selectTool(tool){
-currentTool=tool;
-document.getElementById('chatTitle').textContent=titles[tool];
-document.getElementById('prompt').placeholder=placeholders[tool];
-document.getElementById('messages').innerHTML='';
-addMessage('أهلاً بك! اخترت '+titles[tool]+'. اكتب طلبك هنا.','bot');
-document.querySelector('.chat').scrollIntoView({behavior:'smooth'});
-}
-
-function sendMessage(){
-const input=document.getElementById('prompt');
-const value=input.value.trim();
-if(!value)return;
-
-addMessage(value,'user');
-input.value='';
-
-let response='هذه واجهة E H L AI الأولية. نحتاج ربط محرك ذكاء اصطناعي لتفعيل الردود الحقيقية.';
-
-if(currentTool==='image')
-response='تم تسجيل وصف الصورة. يلزم ربط خدمة توليد الصور لإنشائها فعلياً.';
-
-if(currentTool==='video')
-response='تم تسجيل وصف الفيديو. يلزم ربط خدمة توليد الفيديو لإنتاج المقطع فعلياً.';
-
-if(currentTool==='voice')
-response='ميزة الصوت تحتاج ربط خدمة صوت ذكية.';
-
-if(currentTool==='files')
-response='تحليل الملفات يحتاج تفعيل خدمة رفع وتحليل الملفات.';
-
-if(currentTool==='search')
-response='البحث المباشر يحتاج ربط خدمة البحث على الإنترنت.';
-
-addMessage(response,'bot');
-}
-
-function newChat(){
-currentTool='chat';
-document.getElementById('chatTitle').textContent=titles.chat;
-document.getElementById('prompt').placeholder=placeholders.chat;
-document.getElementById('messages').innerHTML='';
-addMessage('أهلاً بك! بدأت محادثة جديدة مع E H L AI.','bot');
-}
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ const q=input.value.trim();
+ if(!q)return;
+ message(q,'user');
+ input.value='';
+ message('وصلني سؤالك! المحادثة جاهزة من ناحية الواجهة، لكن يلزم توصيل خادم ذكاء اصطناعي حتى أقدر أجيب عن الأسئلة فعلياً.','bot');
+});
 </script>
-
 </body>
 </html>
